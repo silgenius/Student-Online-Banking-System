@@ -1,11 +1,11 @@
 "use client";
 
+import PinInput from "@/components/shared/pin-input";
+import { createClient } from "@/lib/supabase/client";
+import { transferSchema, type TransferInput } from "@/lib/validations/transfer";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { transferSchema, type TransferInput } from "@/lib/validations/transfer";
-import { createClient } from "@/lib/supabase/client";
-import PinInput from "@/components/shared/pin-input";
 
 type Step = "form" | "confirm" | "success";
 
@@ -17,7 +17,10 @@ export default function TransferPage() {
   const [serverError, setServerError] = useState<string | null>(null);
   const [pin, setPin] = useState("");
   const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<{ reference: string; amount: number } | null>(null);
+  const [result, setResult] = useState<{
+    reference: string;
+    amount: number;
+  } | null>(null);
 
   const {
     register,
@@ -38,7 +41,9 @@ export default function TransferPage() {
     setLoading(false);
 
     if (error || !data?.found) {
-      setLookupError("Account not found. Check the account number and try again.");
+      setLookupError(
+        "Account not found. Check the account number and try again.",
+      );
       return;
     }
 
@@ -67,7 +72,9 @@ export default function TransferPage() {
     setLoading(false);
 
     if (error) {
-      const message = error.message.replace(/^.*?:\s*/, "") || "Transfer failed. Please try again.";
+      const message =
+        error.message.replace(/^.*?:\s*/, "") ||
+        "Transfer failed. Please try again.";
       setServerError(message);
       setPin("");
       return;
@@ -79,40 +86,63 @@ export default function TransferPage() {
 
   return (
     <div className="max-w-md">
-      <h1 className="font-display text-2xl font-semibold text-ink mb-6">Transfer Money</h1>
+      <h1 className="font-display text-2xl font-semibold text-ink mb-6">
+        Transfer Money
+      </h1>
 
       {step === "form" && (
-        <form onSubmit={handleSubmit(handleLookup)} className="bg-white rounded-2xl p-6 shadow-sm space-y-4">
+        <form
+          onSubmit={handleSubmit(handleLookup)}
+          className="bg-white rounded-2xl p-6 shadow-sm space-y-4"
+        >
           <div>
-            <label className="block text-sm font-medium text-ink mb-1">Recipient account number</label>
+            <label className="block text-sm font-medium text-ink mb-1">
+              Recipient account number
+            </label>
             <input
               {...register("accountNumber")}
               placeholder="SOBS-CS20211234"
               className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-accent"
             />
-            {errors.accountNumber && <p className="text-danger text-xs mt-1">{errors.accountNumber.message}</p>}
+            {errors.accountNumber && (
+              <p className="text-danger text-xs mt-1">
+                {errors.accountNumber.message}
+              </p>
+            )}
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-ink mb-1">Amount (₦)</label>
+            <label className="block text-sm font-medium text-ink mb-1">
+              Amount (₦)
+            </label>
             <input
               {...register("amount")}
               type="number"
               step="0.01"
               className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-accent"
             />
-            {errors.amount && <p className="text-danger text-xs mt-1">{errors.amount.message}</p>}
+            {errors.amount && (
+              <p className="text-danger text-xs mt-1">
+                {errors.amount.message}
+              </p>
+            )}
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-ink mb-1">Description (optional)</label>
+            <label className="block text-sm font-medium text-ink mb-1">
+              Description (optional)
+            </label>
             <input
               {...register("description")}
               className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
             />
           </div>
 
-          {lookupError && <p className="text-danger text-sm bg-red-50 rounded-lg px-3 py-2">{lookupError}</p>}
+          {lookupError && (
+            <p className="text-danger text-sm bg-red-50 rounded-lg px-3 py-2">
+              {lookupError}
+            </p>
+          )}
 
           <button
             type="submit"
@@ -126,21 +156,35 @@ export default function TransferPage() {
 
       {step === "confirm" && (
         <div className="bg-white rounded-2xl p-6 shadow-sm space-y-4">
-          <p className="font-body text-sm text-slate">You're about to transfer</p>
+          <p className="font-body text-sm text-slate">
+            You're about to transfer
+          </p>
           <p className="font-mono text-2xl font-semibold text-ink">
-            ₦{Number(getValues("amount")).toLocaleString("en-NG", { minimumFractionDigits: 2 })}
+            ₦
+            {Number(getValues("amount")).toLocaleString("en-NG", {
+              minimumFractionDigits: 2,
+            })}
           </p>
           <p className="font-body text-sm text-slate">
-            to <span className="text-ink font-medium">{recipientName}</span> ({getValues("accountNumber")})
+            to <span className="text-ink font-medium">{recipientName}</span> (
+            {getValues("accountNumber")})
           </p>
 
           <PinInput value={pin} onChange={setPin} />
 
-          {serverError && <p className="text-danger text-sm bg-red-50 rounded-lg px-3 py-2">{serverError}</p>}
+          {serverError && (
+            <p className="text-danger text-sm bg-red-50 rounded-lg px-3 py-2">
+              {serverError}
+            </p>
+          )}
 
           <div className="flex gap-3">
             <button
-              onClick={() => { setStep("form"); setPin(""); setServerError(null); }}
+              onClick={() => {
+                setStep("form");
+                setPin("");
+                setServerError(null);
+              }}
               className="flex-1 rounded-lg py-2.5 text-sm font-medium border border-gray-200 text-slate hover:bg-gray-50 transition"
             >
               Back
@@ -158,10 +202,22 @@ export default function TransferPage() {
 
       {step === "success" && result && (
         <div className="bg-white rounded-2xl p-6 shadow-sm text-center space-y-2">
-          <p className="text-accent font-display text-lg font-semibold">Transfer completed successfully</p>
-          <p className="font-mono text-sm text-slate">₦{result.amount.toLocaleString("en-NG", { minimumFractionDigits: 2 })}</p>
+          <p className="text-accent font-display text-lg font-semibold">
+            Transfer completed successfully
+          </p>
+          <p className="font-mono text-sm text-slate">
+            ₦
+            {result.amount.toLocaleString("en-NG", {
+              minimumFractionDigits: 2,
+            })}
+          </p>
           <p className="font-mono text-xs text-slate">{result.reference}</p>
-          <a href="/dashboard" className="inline-block mt-4 text-accent text-sm font-medium">Back to Dashboard</a>
+          <a
+            href="/dashboard"
+            className="inline-block mt-4 text-accent text-sm font-medium"
+          >
+            Back to Dashboard
+          </a>
         </div>
       )}
     </div>

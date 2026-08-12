@@ -1,14 +1,18 @@
-import { createClient } from "@/lib/supabase/server";
-import ProfileInfo from "@/components/profile/profile-info";
 import PinSection from "@/components/profile/pin-section";
+import ProfileInfo from "@/components/profile/profile-info";
+import { createClient } from "@/lib/supabase/server";
 
 export default async function ProfilePage() {
   const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("full_name, matric_number, email, department, created_at, pin_set_at")
+    .select(
+      "full_name, matric_number, email, department, created_at, pin_set_at",
+    )
     .eq("id", user!.id)
     .single();
 
@@ -21,7 +25,10 @@ export default async function ProfilePage() {
   return (
     <div className="max-w-md space-y-6">
       <h1 className="font-display text-2xl font-semibold text-ink">Profile</h1>
-      <ProfileInfo profile={profile!} accountNumber={account?.account_number ?? ""} />
+      <ProfileInfo
+        profile={profile!}
+        accountNumber={account?.account_number ?? ""}
+      />
       <PinSection pinAlreadySet={!!profile?.pin_set_at} />
     </div>
   );

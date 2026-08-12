@@ -1,10 +1,10 @@
 "use client";
 
+import { createClient } from "@/lib/supabase/client";
+import { profileSchema, type ProfileInput } from "@/lib/validations/profile";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { profileSchema, type ProfileInput } from "@/lib/validations/profile";
-import { createClient } from "@/lib/supabase/client";
 
 type Profile = {
   full_name: string;
@@ -32,7 +32,10 @@ export default function ProfileInfo({
     formState: { errors, isSubmitting },
   } = useForm<ProfileInput>({
     resolver: zodResolver(profileSchema),
-    defaultValues: { fullName: profile.full_name, department: profile.department ?? "" },
+    defaultValues: {
+      fullName: profile.full_name,
+      department: profile.department ?? "",
+    },
   });
 
   const onSubmit = async (values: ProfileInput) => {
@@ -43,7 +46,10 @@ export default function ProfileInfo({
 
     const { error } = await supabase
       .from("profiles")
-      .update({ full_name: values.fullName, department: values.department || null })
+      .update({
+        full_name: values.fullName,
+        department: values.department || null,
+      })
       .eq("id", user!.id);
 
     if (error) {
@@ -61,7 +67,10 @@ export default function ProfileInfo({
       <div className="flex items-center justify-between mb-4">
         <h2 className="font-display text-lg font-semibold text-ink">Profile</h2>
         {!editing && (
-          <button onClick={() => setEditing(true)} className="text-accent text-sm font-medium">
+          <button
+            onClick={() => setEditing(true)}
+            className="text-accent text-sm font-medium"
+          >
             Edit
           </button>
         )}
@@ -70,23 +79,35 @@ export default function ProfileInfo({
       {editing ? (
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-ink mb-1">Full name</label>
+            <label className="block text-sm font-medium text-ink mb-1">
+              Full name
+            </label>
             <input
               {...register("fullName")}
               className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
             />
-            {errors.fullName && <p className="text-danger text-xs mt-1">{errors.fullName.message}</p>}
+            {errors.fullName && (
+              <p className="text-danger text-xs mt-1">
+                {errors.fullName.message}
+              </p>
+            )}
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-ink mb-1">Department</label>
+            <label className="block text-sm font-medium text-ink mb-1">
+              Department
+            </label>
             <input
               {...register("department")}
               className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
             />
           </div>
 
-          {error && <p className="text-danger text-sm bg-red-50 rounded-lg px-3 py-2">{error}</p>}
+          {error && (
+            <p className="text-danger text-sm bg-red-50 rounded-lg px-3 py-2">
+              {error}
+            </p>
+          )}
 
           <div className="flex gap-3">
             <button
@@ -107,7 +128,11 @@ export default function ProfileInfo({
         </form>
       ) : (
         <div className="space-y-3 text-sm">
-          {saved && <p className="text-accent bg-accent/10 rounded-lg px-3 py-2">Profile updated.</p>}
+          {saved && (
+            <p className="text-accent bg-accent/10 rounded-lg px-3 py-2">
+              Profile updated.
+            </p>
+          )}
           <Row label="Full Name" value={profile.full_name} />
           <Row label="Matric Number" value={profile.matric_number} mono />
           <Row label="Email" value={profile.email} />
@@ -127,11 +152,21 @@ export default function ProfileInfo({
   );
 }
 
-function Row({ label, value, mono }: { label: string; value: string; mono?: boolean }) {
+function Row({
+  label,
+  value,
+  mono,
+}: {
+  label: string;
+  value: string;
+  mono?: boolean;
+}) {
   return (
     <div className="flex justify-between">
       <span className="font-body text-slate">{label}</span>
-      <span className={`text-ink font-medium ${mono ? "font-mono" : ""}`}>{value}</span>
+      <span className={`text-ink font-medium ${mono ? "font-mono" : ""}`}>
+        {value}
+      </span>
     </div>
   );
 }

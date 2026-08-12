@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { useState } from "react";
 
 export default function ResetPasswordPage() {
   const supabase = createClient();
@@ -25,7 +25,9 @@ export default function ResetPasswordPage() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-surface px-4">
       <div className="w-full max-w-md bg-white rounded-2xl shadow-sm p-8">
-        <h1 className="font-display text-2xl font-semibold text-ink mb-1">Reset password</h1>
+        <h1 className="font-display text-2xl font-semibold text-ink mb-1">
+          Reset password
+        </h1>
         <p className="font-body text-sm text-slate mb-6">
           {"We'll email you a link to reset your password."}
         </p>

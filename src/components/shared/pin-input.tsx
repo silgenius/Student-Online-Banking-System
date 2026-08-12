@@ -9,7 +9,9 @@ export default function PinInput({
 }) {
   return (
     <div>
-      <label className="block text-sm font-medium text-ink mb-1">Enter your 4-digit PIN</label>
+      <label className="block text-sm font-medium text-ink mb-1">
+        Enter your 4-digit PIN
+      </label>
       <input
         type="password"
         inputMode="numeric"

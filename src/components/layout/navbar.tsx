@@ -1,8 +1,8 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { LogOut } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { LogOut } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 export default function Navbar({ fullName }: { fullName: string }) {
   const router = useRouter();

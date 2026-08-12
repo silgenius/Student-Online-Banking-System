@@ -1,5 +1,5 @@
+import { ArrowLeftRight, FileText, Receipt } from "lucide-react";
 import Link from "next/link";
-import { ArrowLeftRight, Receipt, FileText } from "lucide-react";
 
 const actions = [
   { href: "/transfer", label: "Transfer Money", icon: ArrowLeftRight },
@@ -19,7 +19,9 @@ export default function QuickActions() {
           <div className="bg-accent/10 text-accent rounded-full p-2">
             <Icon size={18} />
           </div>
-          <span className="font-body text-sm font-medium text-ink">{label}</span>
+          <span className="font-body text-sm font-medium text-ink">
+            {label}
+          </span>
         </Link>
       ))}
     </div>
